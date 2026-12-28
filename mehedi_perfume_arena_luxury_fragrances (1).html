@@ -1,0 +1,1700 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mehedi Perfume Arena — Haute Parfumerie & Artisanal Elixirs</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#0b0a0e',
+            charcoal: '#141219',
+            velvet: '#1d1a24',
+            gold: {
+              300: '#f3dc93',
+              400: '#e5c158',
+              500: '#d4af37',
+              600: '#b38f22',
+              700: '#8a6b14',
+            },
+            ivory: '#f7f3eb',
+            mist: '#a8a2b3',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+          boxShadow: {
+            gold: '0 10px 40px -10px rgba(212, 175, 55, 0.25)',
+            card: '0 20px 50px rgba(0, 0, 0, 0.55)',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #0b0a0e;
+      color: #f7f3eb;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0b0a0e;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2c2736;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #d4af37;
+    }
+
+    /* Luxury Glass & Shimmer Effects */
+    .glass-nav {
+      background: rgba(11, 10, 14, 0.82);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+
+    .gold-gradient-text {
+      background: linear-gradient(135deg, #f7e4a6 0%, #d4af37 50%, #a8821c 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .gold-btn {
+      background: linear-gradient(135deg, #e5c158 0%, #c89f28 100%);
+      color: #0b0a0e;
+      transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .gold-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px -6px rgba(212, 175, 55, 0.45);
+      filter: brightness(1.06);
+    }
+
+    .bottle-glow {
+      filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.75)) drop-shadow(0 0 22px rgba(212, 175, 55, 0.14));
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), filter 0.5s ease;
+    }
+    .product-card:hover .bottle-glow {
+      transform: translateY(-8px) scale(1.04);
+      filter: drop-shadow(0 24px 34px rgba(0, 0, 0, 0.85)) drop-shadow(0 0 32px rgba(212, 175, 55, 0.28));
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+    .animate-float {
+      animation: floatSlow 6s ease-in-out infinite;
+    }
+
+    @keyframes fadeInScale {
+      from { opacity: 0; transform: scale(0.96) translateY(8px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .modal-animate {
+      animation: fadeInScale 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-gold-500 selection:text-obsidian">
+
+  <!-- Top Announcement Bar -->
+  <div class="bg-gradient-to-r from-charcoal via-velvet to-charcoal border-b border-gold-500/20 text-center py-2 px-4 text-xs tracking-[0.2em] uppercase text-gold-300">
+    Complimentary Express Delivery on Orders Over $150 • Use Code <span class="font-semibold text-white underline decoration-gold-500">MEHEDI10</span> for 10% Privilege
+  </div>
+
+  <!-- Sticky Navigation Header -->
+  <header class="sticky top-0 z-40 glass-nav border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20 gap-4">
+        
+        <!-- Mobile Menu Button -->
+        <button id="mobileMenuBtn" aria-label="Open Navigation" class="lg:hidden p-2.5 rounded-xl text-ivory hover:text-gold-400 hover:bg-white/5 transition">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M4 6h16M4 12h16M4 18h10" />
+          </svg>
+        </button>
+
+        <!-- Brand Logo -->
+        <a href="#" class="flex items-center gap-3 group shrink-0">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-gold-400/20 to-gold-600/5 border border-gold-500/40 flex items-center justify-center shadow-gold group-hover:border-gold-400 transition">
+            <!-- Minimalist Luxury Flacon SVG -->
+            <svg class="w-6 h-6 text-gold-400" viewBox="0 0 32 32" fill="none">
+              <rect x="12" y="3" width="8" height="4" rx="1" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M14 7V10H18V7" stroke="currentColor" stroke-width="1.5"/>
+              <rect x="7" y="10" width="18" height="19" rx="3" stroke="currentColor" stroke-width="1.6"/>
+              <path d="M11 16H21M16 14V24" stroke="currentColor" stroke-width="1.2" stroke-opacity="0.75"/>
+            </svg>
+          </div>
+          <div>
+            <span class="block font-serif text-lg sm:text-xl font-bold tracking-[0.14em] text-ivory leading-none">MEHEDI</span>
+            <span class="block text-[10px] tracking-[0.32em] text-gold-400 uppercase mt-1">Perfume Arena</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden lg:flex items-center gap-8 text-sm tracking-wide text-mist">
+          <a href="#collections" class="hover:text-gold-400 transition py-2">Collections</a>
+          <a href="#bestsellers" class="hover:text-gold-400 transition py-2">Best Sellers</a>
+          <button onclick="openQuizModal()" class="hover:text-gold-400 transition py-2 flex items-center gap-1.5">
+            <span class="w-1.5 h-1.5 rounded-full bg-gold-400 animate-pulse"></span>
+            Scent Finder
+          </button>
+          <a href="#atelier" class="hover:text-gold-400 transition py-2">Our Atelier</a>
+        </nav>
+
+        <!-- Search & Action Icons -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <!-- Interactive Search Input (Desktop) -->
+          <div class="relative hidden md:block">
+            <input 
+              id="navSearchInput"
+              type="text" 
+              placeholder="Search oud, rose, saffron..." 
+              class="w-48 xl:w-64 bg-charcoal/90 border border-white/10 focus:border-gold-500/60 rounded-full pl-9 pr-4 py-2 text-xs text-ivory placeholder-mist/60 outline-none transition"
+            />
+            <svg class="w-4 h-4 text-mist absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+            </svg>
+          </div>
+
+          <!-- Mobile Search Toggle -->
+          <button id="mobileSearchToggle" aria-label="Search" class="md:hidden p-2.5 rounded-full text-ivory hover:text-gold-400 hover:bg-white/5 transition">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+            </svg>
+          </button>
+
+          <!-- Wishlist Drawer Button -->
+          <button onclick="toggleDrawer('wishlist')" aria-label="Wishlist" class="relative p-2.5 rounded-full text-ivory hover:text-gold-400 hover:bg-white/5 transition">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+            </svg>
+            <span id="wishlistBadge" class="hidden absolute -top-0.5 -right-0.5 w-4 h-4 rounded-full bg-gold-500 text-obsidian text-[10px] font-bold flex items-center justify-center">0</span>
+          </button>
+
+          <!-- Shopping Cart Drawer Button -->
+          <button onclick="toggleDrawer('cart')" aria-label="Shopping Bag" class="relative flex items-center gap-2 px-3.5 py-2 rounded-full bg-velvet border border-gold-500/30 hover:border-gold-400 text-ivory transition">
+            <svg class="w-5 h-5 text-gold-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+            </svg>
+            <span class="hidden sm:inline text-xs font-medium tracking-wider uppercase">Bag</span>
+            <span id="cartBadge" class="w-5 h-5 rounded-full bg-gold-500 text-obsidian text-[11px] font-bold flex items-center justify-center">0</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Search Bar Expandable -->
+      <div id="mobileSearchBar" class="hidden md:hidden pb-3">
+        <input 
+          id="mobileSearchInput"
+          type="text" 
+          placeholder="Search fragrances, notes, collections..." 
+          class="w-full bg-charcoal border border-white/15 focus:border-gold-500 rounded-xl px-4 py-2.5 text-sm text-ivory placeholder-mist outline-none"
+        />
+      </div>
+    </div>
+
+    <!-- Mobile Nav Drawer -->
+    <div id="mobileMenu" class="hidden lg:hidden bg-charcoal border-t border-white/10 px-6 py-5 space-y-3">
+      <a href="#collections" onclick="closeMobileMenu()" class="block py-2 text-base text-ivory hover:text-gold-400">Collections</a>
+      <a href="#bestsellers" onclick="closeMobileMenu()" class="block py-2 text-base text-ivory hover:text-gold-400">Best Sellers</a>
+      <button onclick="closeMobileMenu(); openQuizModal();" class="block py-2 text-base text-gold-400 font-medium">✦ Interactive Scent Finder</button>
+      <a href="#atelier" onclick="closeMobileMenu()" class="block py-2 text-base text-ivory hover:text-gold-400">Our Atelier & Heritage</a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="relative overflow-hidden pt-12 pb-20 lg:py-28 border-b border-white/5">
+    <!-- Ambient Background Glows -->
+    <div class="absolute top-0 left-1/4 w-[500px] h-[500px] bg-gold-500/10 rounded-full blur-[140px] pointer-events-none"></div>
+    <div class="absolute bottom-0 right-10 w-[400px] h-[400px] bg-amber-900/20 rounded-full blur-[130px] pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="grid lg:grid-cols-12 gap-12 items-center">
+        
+        <!-- Hero Editorial Copy -->
+        <div class="lg:col-span-7 space-y-7 text-center lg:text-left">
+          <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/[0.04] border border-gold-500/30 text-gold-300 text-xs tracking-[0.22em] uppercase">
+            <span>Signature Elixir Collection 2026</span>
+          </div>
+
+          <h1 class="font-serif text-4xl sm:text-6xl lg:text-7xl font-semibold leading-[1.08] tracking-tight text-ivory">
+            Where Rare <span class="gold-gradient-text italic font-normal">Oud & Gold</span> Become Immortal.
+          </h1>
+
+          <p class="text-mist text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed font-light">
+            Crafted in small batches with aged Assam agarwood, Damascus rose absolutes, and warm ambergris. Experience haute parfumerie tailored for unforgettable presence.
+          </p>
+
+          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+            <a href="#collections" class="w-full sm:w-auto gold-btn px-8 py-4 rounded-full font-semibold text-sm tracking-[0.14em] uppercase text-center">
+              Explore Collection
+            </a>
+            <button onclick="openQuizModal()" class="w-full sm:w-auto px-8 py-4 rounded-full border border-gold-500/40 hover:border-gold-400 bg-white/[0.03] hover:bg-gold-500/10 text-ivory font-medium text-sm tracking-[0.14em] uppercase transition flex items-center justify-center gap-2">
+              <svg class="w-4 h-4 text-gold-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+              </svg>
+              Find Your Scent
+            </button>
+          </div>
+
+          <!-- Luxury Trust Pillars -->
+          <div class="grid grid-cols-3 gap-4 pt-6 border-t border-white/10 max-w-lg mx-auto lg:mx-0">
+            <div>
+              <p class="font-serif text-2xl sm:text-3xl text-gold-400 font-semibold">32%</p>
+              <p class="text-xs text-mist tracking-wider uppercase mt-0.5">Extrait Oil Purity</p>
+            </div>
+            <div>
+              <p class="font-serif text-2xl sm:text-3xl text-gold-400 font-semibold">14+ Hrs</p>
+              <p class="text-xs text-mist tracking-wider uppercase mt-0.5">Skin Longevity</p>
+            </div>
+            <div>
+              <p class="font-serif text-2xl sm:text-3xl text-gold-400 font-semibold">90 Days</p>
+              <p class="text-xs text-mist tracking-wider uppercase mt-0.5">Oak Maceration</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Showcase Pedestal & Custom SVG Flacon -->
+        <div class="lg:col-span-5 flex justify-center">
+          <div class="relative w-full max-w-md aspect-[4/5] rounded-3xl bg-gradient-to-b from-velvet/90 via-charcoal to-obsidian border border-gold-500/25 p-8 flex flex-col items-center justify-between shadow-card">
+            <!-- Corner Filigree Accents -->
+            <div class="w-full flex justify-between items-center text-[11px] tracking-[0.25em] uppercase text-gold-400/80">
+              <span>N° 01 — Private Reserve</span>
+              <span>100 ML</span>
+            </div>
+
+            <!-- Floating Hero Bottle Illustration -->
+            <div class="relative my-auto animate-float cursor-pointer" onclick="openQuickView(1)">
+              <div class="absolute inset-0 bg-gold-500/20 blur-3xl rounded-full scale-75"></div>
+              <svg class="w-56 h-72 sm:w-64 sm:h-80 relative z-10 drop-shadow-[0_25px_35px_rgba(0,0,0,0.85)]" viewBox="0 0 240 310" fill="none">
+                <defs>
+                  <linearGradient id="heroCap" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#f7e3a1"/>
+                    <stop offset="45%" stop-color="#d4af37"/>
+                    <stop offset="100%" stop-color="#7c5d10"/>
+                  </linearGradient>
+                  <linearGradient id="heroGlass" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#3a3248" stop-opacity="0.85"/>
+                    <stop offset="50%" stop-color="#191622" stop-opacity="0.95"/>
+                    <stop offset="100%" stop-color="#0d0b12" stop-opacity="0.98"/>
+                  </linearGradient>
+                  <linearGradient id="heroLiquid" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#e5c158" stop-opacity="0.55"/>
+                    <stop offset="100%" stop-color="#8a5a12" stop-opacity="0.85"/>
+                  </linearGradient>
+                </defs>
+                <!-- Crown Cap -->
+                <rect x="92" y="18" width="56" height="36" rx="6" fill="url(#heroCap)"/>
+                <rect x="96" y="24" width="48" height="4" rx="2" fill="#fff7d6" fill-opacity="0.5"/>
+                <!-- Collar -->
+                <rect x="103" y="54" width="34" height="16" rx="2" fill="#b89225"/>
+                <rect x="85" y="70" width="70" height="8" rx="3" fill="url(#heroCap)"/>
+                <!-- Heavy Faceted Crystal Flacon -->
+                <rect x="44" y="78" width="152" height="205" rx="20" fill="url(#heroGlass)" stroke="#d4af37" stroke-opacity="0.45" stroke-width="1.5"/>
+                <!-- Inner Liquid Chamber -->
+                <rect x="54" y="96" width="132" height="175" rx="14" fill="url(#heroLiquid)"/>
+                <!-- Glass Highlight Reflection -->
+                <path d="M58 92V264" stroke="white" stroke-opacity="0.22" stroke-width="4" stroke-linecap="round"/>
+                <path d="M182 92V264" stroke="#d4af37" stroke-opacity="0.25" stroke-width="2" stroke-linecap="round"/>
+                <!-- Gold Emblem Plaque -->
+                <rect x="70" y="128" width="100" height="106" rx="8" fill="#121017" stroke="url(#heroCap)" stroke-width="1.6"/>
+                <rect x="75" y="133" width="90" height="96" rx="5" stroke="#d4af37" stroke-opacity="0.35" stroke-width="0.8"/>
+                <text x="120" y="158" text-anchor="middle" fill="#e5c158" font-family="Cormorant Garamond, serif" font-size="11" letter-spacing="3">MEHEDI</text>
+                <text x="120" y="180" text-anchor="middle" fill="#f7f3eb" font-family="Cormorant Garamond, serif" font-size="16" font-weight="bold" letter-spacing="1.5">ROYAL OUD</text>
+                <text x="120" y="196" text-anchor="middle" fill="#f7f3eb" font-family="Cormorant Garamond, serif" font-size="13" letter-spacing="2">RESERVE</text>
+                <line x1="92" y1="206" x2="148" y2="206" stroke="#d4af37" stroke-opacity="0.5" stroke-width="0.8"/>
+                <text x="120" y="220" text-anchor="middle" fill="#a8a2b3" font-family="Plus Jakarta Sans, sans-serif" font-size="7.5" letter-spacing="2">EXTRAIT DE PARFUM</text>
+              </svg>
+            </div>
+
+            <!-- Quick Action Strip inside Hero Card -->
+            <div class="w-full bg-obsidian/80 backdrop-blur-md border border-white/10 rounded-2xl p-4 flex items-center justify-between gap-3">
+              <div>
+                <p class="font-serif text-lg text-ivory font-semibold">Royal Oud Reserve</p>
+                <p class="text-xs text-mist">Aged Agarwood • Saffron • Amber</p>
+              </div>
+              <button onclick="addToCart(1, '100ml')" class="gold-btn px-4 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider shrink-0">
+                Add — $195
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Catalog Section -->
+  <section id="collections" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- Section Heading -->
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+      <div>
+        <span class="text-xs tracking-[0.28em] uppercase text-gold-400 block mb-2">Curated Olfactory Library</span>
+        <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-ivory">The Signature Collection</h2>
+      </div>
+      <p class="text-mist text-sm max-w-md">
+        Select your bottle volume and explore multi-layered compositions crafted by master perfumers.
+      </p>
+    </div>
+
+    <!-- Filter & Sort Bar -->
+    <div class="bg-charcoal/90 border border-white/10 rounded-2xl p-4 mb-10 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <!-- Category Pills -->
+      <div id="filterPills" class="flex items-center gap-2 overflow-x-auto pb-1 lg:pb-0 no-scrollbar">
+        <button data-filter="all" class="filter-btn active px-4 py-2 rounded-full text-xs font-medium tracking-wider uppercase transition bg-gold-500 text-obsidian font-semibold shrink-0">
+          All Scents
+        </button>
+        <button data-filter="Men" class="filter-btn px-4 py-2 rounded-full text-xs font-medium tracking-wider uppercase transition bg-velvet text-mist hover:text-ivory border border-white/5 shrink-0">
+          Men
+        </button>
+        <button data-filter="Women" class="filter-btn px-4 py-2 rounded-full text-xs font-medium tracking-wider uppercase transition bg-velvet text-mist hover:text-ivory border border-white/5 shrink-0">
+          Women
+        </button>
+        <button data-filter="Unisex" class="filter-btn px-4 py-2 rounded-full text-xs font-medium tracking-wider uppercase transition bg-velvet text-mist hover:text-ivory border border-white/5 shrink-0">
+          Unisex
+        </button>
+        <button data-filter="Oud & Woody" class="filter-btn px-4 py-2 rounded-full text-xs font-medium tracking-wider uppercase transition bg-velvet text-mist hover:text-ivory border border-white/5 shrink-0">
+          Oud & Woody
+        </button>
+        <button data-filter="Floral" class="filter-btn px-4 py-2 rounded-full text-xs font-medium tracking-wider uppercase transition bg-velvet text-mist hover:text-ivory border border-white/5 shrink-0">
+          Floral
+        </button>
+        <button data-filter="Fresh & Citrus" class="filter-btn px-4 py-2 rounded-full text-xs font-medium tracking-wider uppercase transition bg-velvet text-mist hover:text-ivory border border-white/5 shrink-0">
+          Fresh & Citrus
+        </button>
+      </div>
+
+      <!-- Sort Dropdown & Results Counter -->
+      <div class="flex items-center justify-between lg:justify-end gap-4 shrink-0">
+        <span id="resultsCount" class="text-xs text-mist">Showing 9 Elixirs</span>
+        <div class="relative">
+          <select id="sortSelect" aria-label="Sort perfumes" class="appearance-none bg-velvet border border-white/10 focus:border-gold-500 rounded-xl pl-3.5 pr-9 py-2 text-xs text-ivory outline-none cursor-pointer">
+            <option value="featured">Sort: Featured</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="rating">Top Rated</option>
+          </select>
+          <svg class="w-4 h-4 text-gold-400 absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- Product Grid -->
+    <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+      <!-- Populated dynamically via JS -->
+    </div>
+
+    <!-- Empty Search State -->
+    <div id="emptyState" class="hidden text-center py-20 bg-charcoal/50 rounded-3xl border border-white/5">
+      <p class="font-serif text-2xl text-ivory mb-2">No fragrances match your current filter</p>
+      <p class="text-sm text-mist mb-6">Try clearing your search query or exploring another olfactory family.</p>
+      <button onclick="resetFilters()" class="gold-btn px-6 py-2.5 rounded-full text-xs font-semibold uppercase tracking-wider">Reset Filters</button>
+    </div>
+  </section>
+
+  <!-- Interactive Scent Finder Banner -->
+  <section id="bestsellers" class="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+    <div class="relative rounded-3xl overflow-hidden bg-gradient-to-r from-velvet via-charcoal to-velvet border border-gold-500/30 p-8 sm:p-12 lg:p-16">
+      <div class="absolute -right-20 -top-20 w-80 h-80 bg-gold-500/15 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="relative z-10 grid lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-8 space-y-4">
+          <span class="text-xs tracking-[0.28em] uppercase text-gold-400">Bespoke Olfactory Consultation</span>
+          <h3 class="font-serif text-3xl sm:text-4xl lg:text-5xl text-ivory font-semibold leading-tight">
+            Not Sure Which Elixir Suits Your Aura?
+          </h3>
+          <p class="text-mist text-sm sm:text-base max-w-2xl leading-relaxed">
+            Answer three curated questions about your evening rituals, preferred accords, and sillage intensity. Our digital perfumer will match you with your signature Mehedi bottle.
+          </p>
+        </div>
+        <div class="lg:col-span-4 flex lg:justify-end">
+          <button onclick="openQuizModal()" class="w-full sm:w-auto gold-btn px-8 py-4 rounded-full text-xs sm:text-sm font-bold uppercase tracking-[0.16em]">
+            Launch Scent Quiz →
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Brand Story / Atelier Section -->
+  <section id="atelier" class="py-20 border-t border-white/10 bg-charcoal/40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-12 items-center">
+        <div class="space-y-6">
+          <span class="text-xs tracking-[0.28em] uppercase text-gold-400">The Mehedi Heritage</span>
+          <h2 class="font-serif text-3xl sm:text-5xl text-ivory font-semibold leading-tight">
+            Bridging South Asian Oud Mastery & Parisian Haute Parfumerie.
+          </h2>
+          <p class="text-mist text-sm sm:text-base leading-relaxed">
+            Founded with a devotion to unadulterated raw ingredients, <strong class="text-ivory font-medium">Mehedi Perfume Arena</strong> sources aged Sylheti & Assam agarwood oils, hand-harvested Bulgarian roses, and sun-cured Madagascar vanilla. Every flacon is macerated for 90 days before hand-sealing.
+          </p>
+          <div class="grid sm:grid-cols-2 gap-4 pt-2">
+            <div class="p-4 rounded-2xl bg-velvet/70 border border-white/5">
+              <h4 class="font-serif text-xl text-gold-400 mb-1">Cruelty-Free & Pure</h4>
+              <p class="text-xs text-mist leading-relaxed">Zero synthetic phthalates or parabens; formulated with organic botanical alcohol.</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-velvet/70 border border-white/5">
+              <h4 class="font-serif text-xl text-gold-400 mb-1">Refillable Flacons</h4>
+              <p class="text-xs text-mist leading-relaxed">Heavy cut-glass bottles engineered with screw-neck atomizers for lifelong refilling.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Olfactory Pyramid Visual Card -->
+        <div class="bg-velvet/60 border border-gold-500/20 rounded-3xl p-8 space-y-6">
+          <div class="text-center">
+            <p class="text-xs tracking-[0.25em] uppercase text-gold-400">Anatomy of an Extrait</p>
+            <h3 class="font-serif text-2xl text-ivory mt-1">Three-Tier Sillage Architecture</h3>
+          </div>
+          <div class="space-y-4">
+            <div class="p-4 rounded-2xl bg-charcoal border border-white/5 flex items-center gap-4">
+              <div class="w-10 h-10 rounded-full bg-gold-500/15 border border-gold-500/40 flex items-center justify-center text-gold-400 font-serif font-bold shrink-0">I</div>
+              <div>
+                <h5 class="text-sm font-semibold text-ivory">Top Notes (0–30 Mins)</h5>
+                <p class="text-xs text-mist">Calabrian Bergamot, Pink Peppercorn, Kashmiri Saffron threads.</p>
+              </div>
+            </div>
+            <div class="p-4 rounded-2xl bg-charcoal border border-white/5 flex items-center gap-4">
+              <div class="w-10 h-10 rounded-full bg-gold-500/15 border border-gold-500/40 flex items-center justify-center text-gold-400 font-serif font-bold shrink-0">II</div>
+              <div>
+                <h5 class="text-sm font-semibold text-ivory">Heart Notes (1–5 Hours)</h5>
+                <p class="text-xs text-mist">Damascus Rose Otto, Night-Blooming Jasmine, Smoked Incense.</p>
+              </div>
+            </div>
+            <div class="p-4 rounded-2xl bg-charcoal border border-white/5 flex items-center gap-4">
+              <div class="w-10 h-10 rounded-full bg-gold-500/15 border border-gold-500/40 flex items-center justify-center text-gold-400 font-serif font-bold shrink-0">III</div>
+              <div>
+                <h5 class="text-sm font-semibold text-ivory">Base Notes (6–16 Hours)</h5>
+                <p class="text-xs text-mist">Aged Assam Oud, Mysore Sandalwood, White Ambergris & Musk.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-obsidian border-t border-white/10 pt-16 pb-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-white/10">
+        
+        <!-- Brand Column -->
+        <div class="lg:col-span-4 space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-xl bg-gold-500/15 border border-gold-500/40 flex items-center justify-center text-gold-400 font-serif font-bold">M</div>
+            <div>
+              <span class="block font-serif text-lg font-bold tracking-[0.14em] text-ivory leading-none">MEHEDI</span>
+              <span class="block text-[10px] tracking-[0.3em] text-gold-400 uppercase mt-1">Perfume Arena</span>
+            </div>
+          </div>
+          <p class="text-xs text-mist leading-relaxed max-w-sm">
+            Haute Parfumerie boutique dedicated to rare oriental elixirs, modern woody compositions, and timeless botanical essences.
+          </p>
+          <p class="text-xs text-mist">
+            <span class="text-ivory font-medium">Flagship Salon:</span> Gulshan Avenue, Dhaka & Worldwide Express Shipping
+          </p>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="lg:col-span-2 space-y-3">
+          <h4 class="text-xs font-semibold uppercase tracking-[0.2em] text-gold-400">Collections</h4>
+          <ul class="space-y-2 text-xs text-mist">
+            <li><a href="#collections" onclick="applyCategoryFromFooter('Oud & Woody')" class="hover:text-ivory transition">Oud & Woody</a></li>
+            <li><a href="#collections" onclick="applyCategoryFromFooter('Floral')" class="hover:text-ivory transition">Noir Florals</a></li>
+            <li><a href="#collections" onclick="applyCategoryFromFooter('Fresh & Citrus')" class="hover:text-ivory transition">Citrus & Aquatic</a></li>
+            <li><a href="#collections" onclick="applyCategoryFromFooter('Unisex')" class="hover:text-ivory transition">Unisex Extraits</a></li>
+          </ul>
+        </div>
+
+        <!-- Client Care -->
+        <div class="lg:col-span-2 space-y-3">
+          <h4 class="text-xs font-semibold uppercase tracking-[0.2em] text-gold-400">Client Care</h4>
+          <ul class="space-y-2 text-xs text-mist">
+            <li><button onclick="openQuizModal()" class="hover:text-ivory transition">Scent Consultation</button></li>
+            <li><button onclick="showToast('Complimentary 2ml discovery vial included with every order.')" class="hover:text-ivory transition">Sample Discovery</button></li>
+            <li><button onclick="showToast('All flacons are insured for transit and shipped within 24 hours.')" class="hover:text-ivory transition">Shipping & Returns</button></li>
+            <li><button onclick="showToast('Concierge available daily: concierge@mehediperfume.com')" class="hover:text-ivory transition">Contact Concierge</button></li>
+          </ul>
+        </div>
+
+        <!-- Newsletter -->
+        <div class="lg:col-span-4 space-y-3">
+          <h4 class="text-xs font-semibold uppercase tracking-[0.2em] text-gold-400">Private Circle</h4>
+          <p class="text-xs text-mist leading-relaxed">
+            Join our inner circle for early access to limited-harvest oud releases and private tasting invitations.
+          </p>
+          <form id="newsletterForm" class="flex gap-2 pt-1">
+            <input 
+              type="email" 
+              required 
+              placeholder="Enter your email address" 
+              class="flex-1 bg-charcoal border border-white/15 focus:border-gold-500 rounded-xl px-4 py-2.5 text-xs text-ivory placeholder-mist outline-none"
+            />
+            <button type="submit" class="gold-btn px-5 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider shrink-0">
+              Join
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-mist">
+        <p>© 2026 Mehedi Perfume Arena. All rights reserved.</p>
+        <p class="text-[11px] tracking-widest uppercase text-gold-400/70">Crafted for Connoisseurs of Fine Fragrance</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== MODALS & SLIDE-OUT DRAWERS ==================== -->
+
+  <!-- Backdrop Overlay -->
+  <div id="backdrop" onclick="closeAllOverlays()" class="hidden fixed inset-0 bg-black/75 backdrop-blur-sm z-50 transition-opacity"></div>
+
+  <!-- 1. Product Quick View Modal -->
+  <div id="quickViewModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 pointer-events-none">
+    <div class="bg-charcoal border border-gold-500/30 rounded-3xl max-w-3xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 shadow-card pointer-events-auto modal-animate relative">
+      <button onclick="closeAllOverlays()" aria-label="Close modal" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-velvet hover:bg-gold-500 hover:text-obsidian text-mist flex items-center justify-center transition">
+        ✕
+      </button>
+      <div id="quickViewContent"></div>
+    </div>
+  </div>
+
+  <!-- 2. Scent Finder Quiz Modal -->
+  <div id="quizModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 pointer-events-none">
+    <div class="bg-charcoal border border-gold-500/35 rounded-3xl max-w-xl w-full p-6 sm:p-8 shadow-card pointer-events-auto modal-animate relative">
+      <button onclick="closeAllOverlays()" aria-label="Close quiz" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-velvet hover:bg-gold-500 hover:text-obsidian text-mist flex items-center justify-center transition">
+        ✕
+      </button>
+      <div id="quizBody"></div>
+    </div>
+  </div>
+
+  <!-- 3. Slide-Out Shopping Cart Drawer -->
+  <aside id="cartDrawer" class="hidden fixed top-0 right-0 h-full w-full max-w-md bg-charcoal border-l border-gold-500/25 z-50 flex flex-col shadow-2xl">
+    <div class="p-6 border-b border-white/10 flex items-center justify-between">
+      <div>
+        <h3 class="font-serif text-2xl text-ivory font-semibold">Your Fragrance Bag</h3>
+        <p id="cartDrawerSubtitle" class="text-xs text-mist mt-0.5">0 items selected</p>
+      </div>
+      <button onclick="closeAllOverlays()" class="w-9 h-9 rounded-full bg-velvet text-mist hover:text-ivory flex items-center justify-center">✕</button>
+    </div>
+
+    <!-- Cart Items List -->
+    <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-6 space-y-4"></div>
+
+    <!-- Promo & Checkout Footer -->
+    <div id="cartFooter" class="p-6 border-t border-white/10 bg-obsidian/70 space-y-4">
+      <!-- Promo Code Input -->
+      <div class="flex gap-2">
+        <input id="promoInput" type="text" placeholder="Promo code (try MEHEDI10)" class="flex-1 bg-velvet border border-white/10 focus:border-gold-500 rounded-xl px-3.5 py-2 text-xs text-ivory placeholder-mist outline-none uppercase" />
+        <button onclick="applyPromoCode()" class="px-4 py-2 rounded-xl bg-velvet border border-gold-500/40 hover:bg-gold-500 hover:text-obsidian text-gold-400 text-xs font-semibold uppercase tracking-wider transition">
+          Apply
+        </button>
+      </div>
+      <div id="promoStatus" class="hidden text-xs text-emerald-400"></div>
+
+      <!-- Totals -->
+      <div class="space-y-1.5 text-xs">
+        <div class="flex justify-between text-mist">
+          <span>Subtotal</span>
+          <span id="cartSubtotal" class="text-ivory font-medium">$0.00</span>
+        </div>
+        <div id="discountRow" class="hidden flex justify-between text-emerald-400">
+          <span>Privilege Discount (10%)</span>
+          <span id="cartDiscount">-$0.00</span>
+        </div>
+        <div class="flex justify-between text-mist">
+          <span>Insured Courier</span>
+          <span id="cartShipping" class="text-ivory">Free</span>
+        </div>
+        <div class="flex justify-between text-base font-semibold text-ivory pt-2 border-t border-white/10">
+          <span class="font-serif text-lg">Estimated Total</span>
+          <span id="cartTotal" class="text-gold-400">$0.00</span>
+        </div>
+      </div>
+
+      <button onclick="openCheckoutModal()" class="w-full gold-btn py-3.5 rounded-full text-xs font-bold uppercase tracking-[0.16em]">
+        Proceed to Checkout
+      </button>
+    </div>
+  </aside>
+
+  <!-- 4. Slide-Out Wishlist Drawer -->
+  <aside id="wishlistDrawer" class="hidden fixed top-0 right-0 h-full w-full max-w-md bg-charcoal border-l border-gold-500/25 z-50 flex flex-col shadow-2xl">
+    <div class="p-6 border-b border-white/10 flex items-center justify-between">
+      <div>
+        <h3 class="font-serif text-2xl text-ivory font-semibold">Saved Wishlist</h3>
+        <p class="text-xs text-mist mt-0.5">Your curated scent wardrobe</p>
+      </div>
+      <button onclick="closeAllOverlays()" class="w-9 h-9 rounded-full bg-velvet text-mist hover:text-ivory flex items-center justify-center">✕</button>
+    </div>
+    <div id="wishlistItemsContainer" class="flex-1 overflow-y-auto p-6 space-y-4"></div>
+  </aside>
+
+  <!-- 5. Checkout & Order Confirmation Modal -->
+  <div id="checkoutModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 pointer-events-none">
+    <div class="bg-charcoal border border-gold-500/35 rounded-3xl max-w-lg w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 shadow-card pointer-events-auto modal-animate relative">
+      <button onclick="closeAllOverlays()" aria-label="Close checkout" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-velvet hover:bg-gold-500 hover:text-obsidian text-mist flex items-center justify-center transition">
+        ✕
+      </button>
+      <div id="checkoutContent"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] pointer-events-none opacity-0 translate-y-4 transition-all duration-300">
+    <div class="bg-velvet border border-gold-500/50 text-ivory px-5 py-3 rounded-full shadow-gold flex items-center gap-3 text-xs sm:text-sm">
+      <span class="w-2 h-2 rounded-full bg-gold-400"></span>
+      <span id="toastMessage">Added to your bag</span>
+    </div>
+  </div>
+
+  <!-- ==================== APPLICATION LOGIC ==================== -->
+  <script>
+    // 1. Luxury Perfume Catalog Data
+    const perfumes = [
+      {
+        id: 1,
+        name: "Royal Oud Reserve",
+        concentration: "Extrait de Parfum",
+        gender: "Unisex",
+        family: "Oud & Woody",
+        price50: 135,
+        price100: 195,
+        rating: 4.9,
+        reviews: 148,
+        badge: "House Signature",
+        liquidColor: "#b8861e",
+        glassTint: "#241d2e",
+        capStyle: "gold",
+        notesTags: ["Assam Oud", "Saffron", "Amber"],
+        pyramid: {
+          top: "Kashmiri Saffron, Nutmeg, Calabrian Bergamot",
+          heart: "Aged Assam Agarwood, Turkish Rose, Labdanum",
+          base: "Warm Ambergris, Mysore Sandalwood, Dark Patchouli"
+        },
+        longevity: 95,
+        sillage: 90,
+        description: "Our flagship crown jewel. Decades-aged Assam agarwood wrapped in golden saffron threads and velvety amber resin."
+      },
+      {
+        id: 2,
+        name: "Velvet Rose Noir",
+        concentration: "Eau de Parfum Intense",
+        gender: "Women",
+        family: "Floral",
+        price50: 115,
+        price100: 168,
+        rating: 4.8,
+        reviews: 112,
+        badge: "Best Seller",
+        liquidColor: "#8f2447",
+        glassTint: "#261622",
+        capStyle: "gold",
+        notesTags: ["Damask Rose", "Praline", "Clove"],
+        pyramid: {
+          top: "Pink Pepper, Raspberry Liqueur, Clove Bud",
+          heart: "Damascus Rose Absolute, Peony, Violet Leaf",
+          base: "Roasted Praline, Smoked Oud, Cashmere Musk"
+        },
+        longevity: 88,
+        sillage: 84,
+        description: "An opulent nocturnal floral where crimson Damascus roses meet dark praline and a whisper of smoldering woods."
+      },
+      {
+        id: 3,
+        name: "Dhaka Midnight Amber",
+        concentration: "Extrait de Parfum",
+        gender: "Men",
+        family: "Oud & Woody",
+        price50: 128,
+        price100: 185,
+        rating: 4.9,
+        reviews: 96,
+        badge: "Limited Batch",
+        liquidColor: "#c46d1b",
+        glassTint: "#1c1926",
+        capStyle: "obsidian",
+        notesTags: ["Black Amber", "Cardamom", "Leather"],
+        pyramid: {
+          top: "Green Cardamom, Black Pepper, Blood Orange",
+          heart: "Olibanum Incense, Suede Leather, Atlas Cedar",
+          base: "Black Amber, Benzoin Siam, Madagascar Vanilla"
+        },
+        longevity: 94,
+        sillage: 88,
+        description: "Inspired by warm monsoon evenings and royal heritage. Spiced cardamom melts into supple leather and molten amber."
+      },
+      {
+        id: 4,
+        name: "Saffron & Gold Elixir",
+        concentration: "Extrait de Parfum",
+        gender: "Unisex",
+        family: "Oud & Woody",
+        price50: 145,
+        price100: 210,
+        rating: 5.0,
+        reviews: 84,
+        badge: "Collector's Edition",
+        liquidColor: "#d99b1e",
+        glassTint: "#28221b",
+        capStyle: "gold",
+        notesTags: ["Red Saffron", "Jasmine", "Fir Resin"],
+        pyramid: {
+          top: "Red Saffron, Bitter Almond, Mandarin Zest",
+          heart: "Egyptian Grandiflorum Jasmine, Cedarwood",
+          base: "Crystalline Ambergris, Fir Balsam, Oakmoss"
+        },
+        longevity: 96,
+        sillage: 92,
+        description: "Radiant, mineral, and luminous. A crystalline veil of saffron and jasmine that leaves a magnetic golden trail."
+      },
+      {
+        id: 5,
+        name: "Bergamot Breeze",
+        concentration: "Eau de Parfum",
+        gender: "Men",
+        family: "Fresh & Citrus",
+        price50: 95,
+        price100: 140,
+        rating: 4.7,
+        reviews: 79,
+        badge: "Crisp & Solar",
+        liquidColor: "#3c8c7e",
+        glassTint: "#162426",
+        capStyle: "silver",
+        notesTags: ["Bergamot", "Neroli", "Vetiver"],
+        pyramid: {
+          top: "Calabrian Bergamot, Sicilian Lemon, Mint Leaf",
+          heart: "Tunisian Neroli, White Tea, Sea Salt",
+          base: "Haitian Vetiver, Driftwood, White Musk"
+        },
+        longevity: 78,
+        sillage: 74,
+        description: "Sun-drenched Mediterranean citrus balanced with coastal mineral salt and clean Haitian vetiver."
+      },
+      {
+        id: 6,
+        name: "Mystic Sandalwood",
+        concentration: "Eau de Parfum Intense",
+        gender: "Unisex",
+        family: "Oud & Woody",
+        price50: 118,
+        price100: 172,
+        rating: 4.8,
+        reviews: 67,
+        badge: "Artisan Craft",
+        liquidColor: "#a67649",
+        glassTint: "#211c19",
+        capStyle: "gold",
+        notesTags: ["Sandalwood", "Iris", "Papyrus"],
+        pyramid: {
+          top: "Violet Accord, Australian Cardamom, Cypress",
+          heart: "Florentine Iris Butter, Smoked Papyrus",
+          base: "Creamy Mysore Sandalwood, Virginia Cedar, Tonka"
+        },
+        longevity: 89,
+        sillage: 80,
+        description: "Hypnotic, creamy sandalwood elevated by powdery iris butter and ancient papyrus."
+      },
+      {
+        id: 7,
+        name: "Jasmine Bloom",
+        concentration: "Eau de Parfum",
+        gender: "Women",
+        family: "Floral",
+        price50: 105,
+        price100: 155,
+        rating: 4.8,
+        reviews: 91,
+        badge: "Pure Botanical",
+        liquidColor: "#d6b85a",
+        glassTint: "#24211b",
+        capStyle: "gold",
+        notesTags: ["Sambac Jasmine", "Tuberose", "Honey"],
+        pyramid: {
+          top: "Green Pear, Neroli Blossom, Mandarin",
+          heart: "Night-Harvested Jasmine Sambac, Indian Tuberose",
+          base: "Wildflower Honey, Creamy Benzoin, Skin Musk"
+        },
+        longevity: 84,
+        sillage: 82,
+        description: "Lush garlands of midnight-picked Jasmine Sambac drizzled with golden wildflower honey."
+      },
+      {
+        id: 8,
+        name: "Obsidian Musk",
+        concentration: "Extrait de Parfum",
+        gender: "Men",
+        family: "Oud & Woody",
+        price50: 125,
+        price100: 180,
+        rating: 4.9,
+        reviews: 103,
+        badge: "Evening Icon",
+        liquidColor: "#5e4e73",
+        glassTint: "#15131c",
+        capStyle: "obsidian",
+        notesTags: ["Black Musk", "Incense", "Tonka"],
+        pyramid: {
+          top: "Juniper Berry, Black Pepper, Grapefruit",
+          heart: "Somalian Frankincense, Cashmeran, Geranium",
+          base: "Velvet Black Musk, Roasted Tonka Bean, Guaiac Wood"
+        },
+        longevity: 92,
+        sillage: 86,
+        description: "Sculpted in shadow and smoke. A sensual skin-scent blending dark musk with sacred frankincense."
+      },
+      {
+        id: 9,
+        name: "Neroli Soleil",
+        concentration: "Eau de Parfum",
+        gender: "Women",
+        family: "Fresh & Citrus",
+        price50: 98,
+        price100: 145,
+        rating: 4.7,
+        reviews: 58,
+        badge: "Resort Edit",
+        liquidColor: "#cfa346",
+        glassTint: "#232018",
+        capStyle: "gold",
+        notesTags: ["Orange Blossom", "Petitgrain", "Amber"],
+        pyramid: {
+          top: "Bitter Orange, Petitgrain, Lemon Verbena",
+          heart: "Moroccan Orange Blossom, Ylang-Ylang",
+          base: "Solar Amber, Ambrette Seed, White Cedar"
+        },
+        longevity: 80,
+        sillage: 75,
+        description: "Bottled golden hour. Sparkling citrus blossoms resting on a warm, cashmere-soft ambrette base."
+      }
+    ];
+
+    // 2. Application State
+    let state = {
+      selectedCategory: 'all',
+      sortBy: 'featured',
+      searchQuery: '',
+      selectedSizes: {}, // { productId: '50ml' | '100ml' }
+      cart: [],          // [{ id, size, qty }]
+      wishlist: [1, 2],  // pre-seeded with 2 favorites for rich UX
+      promoApplied: false,
+      quizStep: 0,
+      quizAnswers: {}
+    };
+
+    // Initialize default 100ml selection for each perfume
+    perfumes.forEach(p => { state.selectedSizes[p.id] = '100ml'; });
+
+    // Load persisted state if available
+    try {
+      const savedCart = localStorage.getItem('mehedi_cart');
+      const savedWish = localStorage.getItem('mehedi_wishlist');
+      if (savedCart) state.cart = JSON.parse(savedCart);
+      if (savedWish) state.wishlist = JSON.parse(savedWish);
+    } catch (e) {}
+
+    function persistState() {
+      try {
+        localStorage.setItem('mehedi_cart', JSON.stringify(state.cart));
+        localStorage.setItem('mehedi_wishlist', JSON.stringify(state.wishlist));
+      } catch (e) {}
+    }
+
+    // 3. Custom SVG Perfume Bottle Generator (Unique per bottle)
+    function renderBottleSVG(product, sizeClass = "w-36 h-48") {
+      const capFill = product.capStyle === 'obsidian' 
+        ? '#1f1c29' 
+        : product.capStyle === 'silver' 
+          ? '#d6dce5' 
+          : '#d4af37';
+      const capStroke = product.capStyle === 'obsidian' ? '#d4af37' : 'rgba(255,255,255,0.35)';
+
+      return `
+        <svg class="${sizeClass} bottle-glow mx-auto" viewBox="0 0 180 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Cap -->
+          <rect x="68" y="14" width="44" height="28" rx="5" fill="${capFill}" stroke="${capStroke}" stroke-width="1"/>
+          <rect x="72" y="19" width="36" height="3" rx="1.5" fill="white" fill-opacity="0.35"/>
+          <!-- Neck & Collar -->
+          <rect x="77" y="42" width="26" height="12" rx="1.5" fill="#b59024"/>
+          <rect x="64" y="54" width="52" height="6" rx="2.5" fill="#e5c158"/>
+          <!-- Outer Crystal Glass -->
+          <rect x="34" y="60" width="112" height="162" rx="16" fill="${product.glassTint}" stroke="#d4af37" stroke-opacity="0.4" stroke-width="1.4"/>
+          <!-- Inner Perfume Elixir -->
+          <rect x="42" y="75" width="96" height="138" rx="11" fill="${product.liquidColor}" fill-opacity="0.62"/>
+          <!-- Glass Specular Highlights -->
+          <path d="M46 72V208" stroke="white" stroke-opacity="0.22" stroke-width="3" stroke-linecap="round"/>
+          <path d="M134 72V208" stroke="#e5c158" stroke-opacity="0.25" stroke-width="1.5" stroke-linecap="round"/>
+          <!-- Luxury Plaque Label -->
+          <rect x="52" y="98" width="76" height="86" rx="6" fill="#0f0d14" stroke="#d4af37" stroke-width="1.2"/>
+          <rect x="56" y="102" width="68" height="78" rx="4" stroke="#d4af37" stroke-opacity="0.3" stroke-width="0.7"/>
+          <text x="90" y="119" text-anchor="middle" fill="#d4af37" font-family="Cormorant Garamond, serif" font-size="8.5" letter-spacing="2.2">MEHEDI</text>
+          <text x="90" y="138" text-anchor="middle" fill="#f7f3eb" font-family="Cormorant Garamond, serif" font-size="11" font-weight="bold">${product.name.split(' ')[0].toUpperCase()}</text>
+          <text x="90" y="151" text-anchor="middle" fill="#f7f3eb" font-family="Cormorant Garamond, serif" font-size="9.5">${product.name.split(' ').slice(1).join(' ').toUpperCase()}</text>
+          <line x1="68" y1="160" x2="112" y2="160" stroke="#d4af37" stroke-opacity="0.45" stroke-width="0.7"/>
+          <text x="90" y="171" text-anchor="middle" fill="#a8a2b3" font-family="Plus Jakarta Sans, sans-serif" font-size="5.5" letter-spacing="1.4">PARIS • DHAKA</text>
+        </svg>
+      `;
+    }
+
+    // 4. Render Product Catalog Grid
+    function renderProducts() {
+      const grid = document.getElementById('productGrid');
+      const emptyState = document.getElementById('emptyState');
+      const resultsCount = document.getElementById('resultsCount');
+
+      let filtered = perfumes.filter(p => {
+        const matchesCat = state.selectedCategory === 'all' || 
+                           p.gender === state.selectedCategory || 
+                           p.family === state.selectedCategory;
+        const q = state.searchQuery.toLowerCase().trim();
+        const matchesSearch = !q || 
+          p.name.toLowerCase().includes(q) ||
+          p.family.toLowerCase().includes(q) ||
+          p.gender.toLowerCase().includes(q) ||
+          p.notesTags.some(n => n.toLowerCase().includes(q)) ||
+          p.description.toLowerCase().includes(q);
+        return matchesCat && matchesSearch;
+      });
+
+      // Sorting
+      if (state.sortBy === 'price-asc') {
+        filtered.sort((a, b) => a.price100 - b.price100);
+      } else if (state.sortBy === 'price-desc') {
+        filtered.sort((a, b) => b.price100 - a.price100);
+      } else if (state.sortBy === 'rating') {
+        filtered.sort((a, b) => b.rating - a.rating);
+      }
+
+      resultsCount.textContent = `Showing ${filtered.length} Elixir${filtered.length === 1 ? '' : 's'}`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      grid.innerHTML = filtered.map(product => {
+        const currentSize = state.selectedSizes[product.id] || '100ml';
+        const price = currentSize === '50ml' ? product.price50 : product.price100;
+        const isWished = state.wishlist.includes(product.id);
+
+        return `
+          <article class="product-card group bg-charcoal border border-white/10 hover:border-gold-500/40 rounded-3xl p-6 flex flex-col justify-between transition-all duration-300 shadow-card">
+            <div>
+              <!-- Card Top Row: Badge & Wishlist -->
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <span class="px-3 py-1 rounded-full bg-velvet border border-gold-500/25 text-[10px] tracking-[0.18em] uppercase text-gold-300">
+                  ${product.badge}
+                </span>
+                <button 
+                  onclick="toggleWishlist(${product.id})" 
+                  aria-label="Toggle Wishlist"
+                  class="w-9 h-9 rounded-full bg-velvet/90 border border-white/10 hover:border-gold-400 flex items-center justify-center transition ${isWished ? 'text-rose-400' : 'text-mist hover:text-ivory'}"
+                >
+                  <svg class="w-4 h-4" fill="${isWished ? 'currentColor' : 'none'}" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                  </svg>
+                </button>
+              </div>
+
+              <!-- Perfume Flacon Visual Stage -->
+              <div onclick="openQuickView(${product.id})" class="relative py-6 px-4 rounded-2xl bg-gradient-to-b from-velvet/60 to-obsidian/90 border border-white/5 cursor-pointer overflow-hidden mb-5">
+                ${renderBottleSVG(product)}
+                <div class="absolute inset-x-0 bottom-3 flex justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                  <span class="px-3.5 py-1.5 rounded-full bg-obsidian/90 border border-gold-500/40 text-[11px] tracking-wider uppercase text-gold-300">
+                    Quick View Pyramid
+                  </span>
+                </div>
+              </div>
+
+              <!-- Title, Concentration & Rating -->
+              <div class="flex items-start justify-between gap-2 mb-1.5">
+                <div>
+                  <p class="text-[11px] tracking-[0.18em] uppercase text-gold-400">${product.concentration}</p>
+                  <h3 onclick="openQuickView(${product.id})" class="font-serif text-2xl text-ivory font-semibold hover:text-gold-300 cursor-pointer transition">
+                    ${product.name}
+                  </h3>
+                </div>
+                <div class="flex items-center gap-1 text-xs text-gold-300 bg-velvet px-2.5 py-1 rounded-lg border border-white/5 shrink-0">
+                  <span>★</span>
+                  <span class="font-semibold text-ivory">${product.rating.toFixed(1)}</span>
+                  <span class="text-mist text-[10px]">(${product.reviews})</span>
+                </div>
+              </div>
+
+              <!-- Scent Notes Tags -->
+              <div class="flex flex-wrap gap-1.5 my-3">
+                <span class="text-[10px] px-2.5 py-0.5 rounded-md bg-white/[0.04] text-mist border border-white/5">${product.gender}</span>
+                ${product.notesTags.map(note => `
+                  <span class="text-[10px] px-2.5 py-0.5 rounded-md bg-gold-500/10 text-gold-300 border border-gold-500/15">${note}</span>
+                `).join('')}
+              </div>
+            </div>
+
+            <!-- Size Selector & Add to Bag -->
+            <div class="pt-4 border-t border-white/10 space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <div class="inline-flex rounded-xl bg-obsidian p-1 border border-white/10">
+                  <button 
+                    onclick="selectBottleSize(${product.id}, '50ml')" 
+                    class="px-3 py-1 rounded-lg text-xs font-medium transition ${currentSize === '50ml' ? 'bg-velvet text-gold-400 border border-gold-500/30' : 'text-mist hover:text-ivory'}"
+                  >
+                    50ml
+                  </button>
+                  <button 
+                    onclick="selectBottleSize(${product.id}, '100ml')" 
+                    class="px-3 py-1 rounded-lg text-xs font-medium transition ${currentSize === '100ml' ? 'bg-velvet text-gold-400 border border-gold-500/30' : 'text-mist hover:text-ivory'}"
+                  >
+                    100ml
+                  </button>
+                </div>
+                <div class="text-right">
+                  <span class="font-serif text-2xl font-bold text-ivory">$${price}</span>
+                </div>
+              </div>
+
+              <button 
+                onclick="addToCart(${product.id}, '${currentSize}')" 
+                class="w-full gold-btn py-3 rounded-xl text-xs font-bold uppercase tracking-[0.15em] flex items-center justify-center gap-2"
+              >
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+                </svg>
+                Add to Bag
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function selectBottleSize(productId, size) {
+      state.selectedSizes[productId] = size;
+      renderProducts();
+    }
+
+    // 5. Filter & Search Listeners
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => {
+          b.classList.remove('bg-gold-500', 'text-obsidian', 'font-semibold');
+          b.classList.add('bg-velvet', 'text-mist');
+        });
+        btn.classList.remove('bg-velvet', 'text-mist');
+        btn.classList.add('bg-gold-500', 'text-obsidian', 'font-semibold');
+        state.selectedCategory = btn.dataset.filter;
+        renderProducts();
+      });
+    });
+
+    function applyCategoryFromFooter(category) {
+      state.selectedCategory = category;
+      document.querySelectorAll('.filter-btn').forEach(b => {
+        if (b.dataset.filter === category) {
+          b.classList.remove('bg-velvet', 'text-mist');
+          b.classList.add('bg-gold-500', 'text-obsidian', 'font-semibold');
+        } else {
+          b.classList.remove('bg-gold-500', 'text-obsidian', 'font-semibold');
+          b.classList.add('bg-velvet', 'text-mist');
+        }
+      });
+      renderProducts();
+    }
+
+    document.getElementById('sortSelect').addEventListener('change', (e) => {
+      state.sortBy = e.target.value;
+      renderProducts();
+    });
+
+    function handleSearchInput(val) {
+      state.searchQuery = val;
+      renderProducts();
+    }
+    document.getElementById('navSearchInput').addEventListener('input', e => handleSearchInput(e.target.value));
+    document.getElementById('mobileSearchInput').addEventListener('input', e => handleSearchInput(e.target.value));
+
+    function resetFilters() {
+      state.selectedCategory = 'all';
+      state.searchQuery = '';
+      state.sortBy = 'featured';
+      document.getElementById('navSearchInput').value = '';
+      document.getElementById('mobileSearchInput').value = '';
+      document.getElementById('sortSelect').value = 'featured';
+      applyCategoryFromFooter('all');
+    }
+
+    // 6. Quick View Modal
+    function openQuickView(productId) {
+      const product = perfumes.find(p => p.id === productId);
+      if (!product) return;
+
+      const selectedSize = state.selectedSizes[product.id] || '100ml';
+      const price = selectedSize === '50ml' ? product.price50 : product.price100;
+
+      const content = document.getElementById('quickViewContent');
+      content.innerHTML = `
+        <div class="grid md:grid-cols-12 gap-8 items-center">
+          <div class="md:col-span-5 bg-gradient-to-b from-velvet to-obsidian rounded-2xl p-6 border border-white/10 text-center">
+            ${renderBottleSVG(product, "w-44 h-56")}
+            <div class="mt-4 space-y-2 text-left">
+              <div>
+                <div class="flex justify-between text-[11px] text-mist mb-1">
+                  <span>Longevity</span>
+                  <span class="text-gold-400">${product.longevity}% (14+ hrs)</span>
+                </div>
+                <div class="h-1.5 rounded-full bg-obsidian overflow-hidden">
+                  <div class="h-full bg-gold-500 rounded-full" style="width: ${product.longevity}%"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between text-[11px] text-mist mb-1">
+                  <span>Sillage Projection</span>
+                  <span class="text-gold-400">${product.sillage}%</span>
+                </div>
+                <div class="h-1.5 rounded-full bg-obsidian overflow-hidden">
+                  <div class="h-full bg-gold-400 rounded-full" style="width: ${product.sillage}%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="md:col-span-7 space-y-4">
+            <div class="flex items-center gap-2">
+              <span class="text-xs tracking-[0.2em] uppercase text-gold-400">${product.concentration}</span>
+              <span class="text-mist">•</span>
+              <span class="text-xs text-mist">${product.gender}</span>
+            </div>
+
+            <h3 class="font-serif text-3xl sm:text-4xl text-ivory font-semibold">${product.name}</h3>
+
+            <div class="flex items-center gap-2 text-xs">
+              <span class="text-gold-400">★★★★★</span>
+              <span class="text-ivory font-semibold">${product.rating.toFixed(1)}</span>
+              <span class="text-mist">(${product.reviews} verified connoisseur reviews)</span>
+            </div>
+
+            <p class="text-sm text-mist leading-relaxed">${product.description}</p>
+
+            <!-- Olfactory Pyramid -->
+            <div class="bg-velvet/70 border border-white/10 rounded-2xl p-4 space-y-2.5 text-xs">
+              <div>
+                <span class="text-gold-400 font-semibold uppercase tracking-wider block text-[10px]">Top Notes</span>
+                <span class="text-ivory">${product.pyramid.top}</span>
+              </div>
+              <div class="border-t border-white/5 pt-2">
+                <span class="text-gold-400 font-semibold uppercase tracking-wider block text-[10px]">Heart Notes</span>
+                <span class="text-ivory">${product.pyramid.heart}</span>
+              </div>
+              <div class="border-t border-white/5 pt-2">
+                <span class="text-gold-400 font-semibold uppercase tracking-wider block text-[10px]">Base Notes</span>
+                <span class="text-ivory">${product.pyramid.base}</span>
+              </div>
+            </div>
+
+            <!-- Size Toggle inside Modal -->
+            <div class="flex items-center justify-between pt-2">
+              <div class="flex gap-2">
+                <button onclick="selectBottleSize(${product.id}, '50ml'); openQuickView(${product.id});" class="px-4 py-2 rounded-xl text-xs font-semibold border transition ${selectedSize === '50ml' ? 'bg-gold-500 text-obsidian border-gold-500' : 'bg-velvet text-ivory border-white/10'}">
+                  50ml — $${product.price50}
+                </button>
+                <button onclick="selectBottleSize(${product.id}, '100ml'); openQuickView(${product.id});" class="px-4 py-2 rounded-xl text-xs font-semibold border transition ${selectedSize === '100ml' ? 'bg-gold-500 text-obsidian border-gold-500' : 'bg-velvet text-ivory border-white/10'}">
+                  100ml — $${product.price100}
+                </button>
+              </div>
+              <span class="font-serif text-3xl text-gold-400 font-bold">$${price}</span>
+            </div>
+
+            <button onclick="addToCart(${product.id}, '${selectedSize}'); closeAllOverlays();" class="w-full gold-btn py-3.5 rounded-full text-xs font-bold uppercase tracking-[0.16em]">
+              Add ${selectedSize} Flacon to Bag — $${price}
+            </button>
+          </div>
+        </div>
+      `;
+
+      closeAllOverlays();
+      document.getElementById('backdrop').classList.remove('hidden');
+      document.getElementById('quickViewModal').classList.remove('hidden');
+    }
+
+    // 7. Interactive 3-Step Scent Finder Quiz
+    const quizQuestions = [
+      {
+        step: 1,
+        question: "When do you envision wearing your signature fragrance?",
+        options: [
+          { label: "Royal Evening Galas & Intimate Dinners", value: "evening", desc: "Rich, magnetic, and unforgettable presence" },
+          { label: "Sunlit Mornings & Executive Days", value: "daytime", desc: "Crisp, tailored, and effortlessly refined" },
+          { label: "All-Occasion Signature Aura", value: "versatile", desc: "Balanced warmth that transitions seamlessly" }
+        ]
+      },
+      {
+        step: 2,
+        question: "Which olfactory accord resonates most deeply with you?",
+        options: [
+          { label: "Smoky Agarwood, Saffron & Warm Amber", value: "oud", desc: "Opulent oriental depth and spiced resins" },
+          { label: "Velvet Damascus Rose & Midnight Jasmine", value: "floral", desc: "Sensual, romantic, and intoxicating petals" },
+          { label: "Calabrian Bergamot, Neroli & Vetiver", value: "citrus", desc: "Luminous citrus zest and clean botanical woods" }
+        ]
+      },
+      {
+        step: 3,
+        question: "What level of sillage (scent trail) do you prefer?",
+        options: [
+          { label: "Bold & Commanding Extrait (14+ Hours)", value: "bold", desc: "Leaves an unmistakable golden trail in every room" },
+          { label: "Refined & Intimate Skin-Scent", value: "subtle", desc: "Draws people closer with understated elegance" }
+        ]
+      }
+    ];
+
+    function openQuizModal() {
+      state.quizStep = 0;
+      state.quizAnswers = {};
+      renderQuizStep();
+      closeAllOverlays();
+      document.getElementById('backdrop').classList.remove('hidden');
+      document.getElementById('quizModal').classList.remove('hidden');
+    }
+
+    function renderQuizStep() {
+      const container = document.getElementById('quizBody');
+      if (state.quizStep < quizQuestions.length) {
+        const current = quizQuestions[state.quizStep];
+        container.innerHTML = `
+          <div class="space-y-6">
+            <div>
+              <div class="flex items-center justify-between text-xs text-gold-400 tracking-[0.2em] uppercase mb-2">
+                <span>Scent Consultation</span>
+                <span>Step ${current.step} of ${quizQuestions.length}</span>
+              </div>
+              <div class="h-1 bg-velvet rounded-full overflow-hidden">
+                <div class="h-full bg-gold-500 transition-all duration-300" style="width: ${(current.step / quizQuestions.length) * 100}%"></div>
+              </div>
+            </div>
+
+            <h3 class="font-serif text-2xl sm:text-3xl text-ivory font-semibold">${current.question}</h3>
+
+            <div class="space-y-3">
+              ${current.options.map(opt => `
+                <button onclick="answerQuiz('${opt.value}')" class="w-full text-left p-4 rounded-2xl bg-velvet/80 hover:bg-velvet border border-white/10 hover:border-gold-500/60 transition group">
+                  <p class="text-sm font-semibold text-ivory group-hover:text-gold-300 transition">${opt.label}</p>
+                  <p class="text-xs text-mist mt-1">${opt.desc}</p>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      } else {
+        // Compute tailored recommendation
+        let matchId = 1;
+        const { accord, intensity } = state.quizAnswers;
+        if (accord === 'floral') {
+          matchId = intensity === 'bold' ? 2 : 7;
+        } else if (accord === 'citrus') {
+          matchId = intensity === 'bold' ? 5 : 9;
+        } else {
+          matchId = intensity === 'bold' ? 1 : 6;
+        }
+        const recommended = perfumes.find(p => p.id === matchId) || perfumes[0];
+
+        container.innerHTML = `
+          <div class="text-center space-y-5">
+            <span class="inline-block px-3.5 py-1 rounded-full bg-gold-500/15 border border-gold-500/40 text-gold-300 text-[11px] tracking-[0.22em] uppercase">
+              Your Olfactory Match
+            </span>
+            <h3 class="font-serif text-3xl text-ivory font-semibold">${recommended.name}</h3>
+            <p class="text-xs text-gold-400 uppercase tracking-widest">${recommended.concentration} • ${recommended.family}</p>
+
+            <div class="py-4 bg-velvet/60 rounded-2xl border border-white/5">
+              ${renderBottleSVG(recommended, "w-32 h-44")}
+            </div>
+
+            <p class="text-sm text-mist max-w-md mx-auto leading-relaxed">${recommended.description}</p>
+
+            <div class="flex flex-col sm:flex-row gap-3 pt-2">
+              <button onclick="addToCart(${recommended.id}, '100ml'); closeAllOverlays();" class="flex-1 gold-btn py-3.5 rounded-full text-xs font-bold uppercase tracking-[0.15em]">
+                Add 100ml to Bag — $${recommended.price100}
+              </button>
+              <button onclick="openQuizModal()" class="px-5 py-3.5 rounded-full border border-white/15 text-xs text-mist hover:text-ivory uppercase tracking-wider">
+                Retake
+              </button>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    function answerQuiz(val) {
+      if (state.quizStep === 0) state.quizAnswers.occasion = val;
+      if (state.quizStep === 1) state.quizAnswers.accord = val;
+      if (state.quizStep === 2) state.quizAnswers.intensity = val;
+      state.quizStep++;
+      renderQuizStep();
+    }
+
+    // 8. Cart & Wishlist Management
+    function addToCart(productId, size = '100ml') {
+      const product = perfumes.find(p => p.id === productId);
+      if (!product) return;
+
+      const existing = state.cart.find(item => item.id === productId && item.size === size);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        state.cart.push({ id: productId, size, qty: 1 });
+      }
+      persistState();
+      updateBadges();
+      renderCartDrawer();
+      showToast(`${product.name} (${size}) added to your bag.`);
+    }
+
+    function updateCartQty(index, delta) {
+      if (!state.cart[index]) return;
+      state.cart[index].qty += delta;
+      if (state.cart[index].qty <= 0) {
+        state.cart.splice(index, 1);
+      }
+      persistState();
+      updateBadges();
+      renderCartDrawer();
+    }
+
+    function toggleWishlist(productId) {
+      const product = perfumes.find(p => p.id === productId);
+      const idx = state.wishlist.indexOf(productId);
+      if (idx > -1) {
+        state.wishlist.splice(idx, 1);
+        showToast(`Removed ${product.name} from wishlist.`);
+      } else {
+        state.wishlist.push(productId);
+        showToast(`Saved ${product.name} to your wishlist.`);
+      }
+      persistState();
+      updateBadges();
+      renderProducts();
+      renderWishlistDrawer();
+    }
+
+    function updateBadges() {
+      const totalCartItems = state.cart.reduce((sum, i) => sum + i.qty, 0);
+      document.getElementById('cartBadge').textContent = totalCartItems;
+
+      const wishBadge = document.getElementById('wishlistBadge');
+      wishBadge.textContent = state.wishlist.length;
+      if (state.wishlist.length > 0) {
+        wishBadge.classList.remove('hidden');
+      } else {
+        wishBadge.classList.add('hidden');
+      }
+    }
+
+    function applyPromoCode() {
+      const code = document.getElementById('promoInput').value.trim().toUpperCase();
+      const status = document.getElementById('promoStatus');
+      if (code === 'MEHEDI10') {
+        state.promoApplied = true;
+        status.textContent = '✓ Privilege code MEHEDI10 applied (10% off)';
+        status.className = 'text-xs text-emerald-400';
+        status.classList.remove('hidden');
+        renderCartDrawer();
+      } else {
+        status.textContent = 'Invalid code. Try MEHEDI10 for 10% privilege.';
+        status.className = 'text-xs text-rose-400';
+        status.classList.remove('hidden');
+      }
+    }
+
+    function calculateCartTotals() {
+      const subtotal = state.cart.reduce((sum, item) => {
+        const p = perfumes.find(prod => prod.id === item.id);
+        if (!p) return sum;
+        const unitPrice = item.size === '50ml' ? p.price50 : p.price100;
+        return sum + unitPrice * item.qty;
+      }, 0);
+
+      const discount = state.promoApplied ? subtotal * 0.10 : 0;
+      const discountedSub = subtotal - discount;
+      const shipping = discountedSub === 0 || discountedSub >= 150 ? 0 : 15;
+      const total = discountedSub + shipping;
+      return { subtotal, discount, shipping, total };
+    }
+
+    function renderCartDrawer() {
+      const container = document.getElementById('cartItemsContainer');
+      const footer = document.getElementById('cartFooter');
+      const subtitle = document.getElementById('cartDrawerSubtitle');
+
+      const totalQty = state.cart.reduce((s, i) => s + i.qty, 0);
+      subtitle.textContent = `${totalQty} item${totalQty === 1 ? '' : 's'} selected`;
+
+      if (state.cart.length === 0) {
+        footer.classList.add('hidden');
+        container.innerHTML = `
+          <div class="h-full flex flex-col items-center justify-center text-center py-12 space-y-4">
+            <div class="w-16 h-16 rounded-full bg-velvet border border-white/10 flex items-center justify-center text-gold-400">
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+              </svg>
+            </div>
+            <p class="font-serif text-2xl text-ivory">Your Fragrance Bag is Empty</p>
+            <p class="text-xs text-mist max-w-xs">Explore our artisanal extraits and add your signature scent.</p>
+            <button onclick="closeAllOverlays()" class="gold-btn px-6 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider">
+              Browse Elixirs
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      footer.classList.remove('hidden');
+      container.innerHTML = state.cart.map((item, idx) => {
+        const p = perfumes.find(prod => prod.id === item.id);
+        const unitPrice = item.size === '50ml' ? p.price50 : p.price100;
+        return `
+          <div class="flex items-center gap-4 p-3.5 rounded-2xl bg-velvet/70 border border-white/10">
+            <div class="w-16 h-20 bg-obsidian rounded-xl flex items-center justify-center shrink-0 p-1">
+              ${renderBottleSVG(p, "w-12 h-16")}
+            </div>
+            <div class="flex-1 min-w-0">
+              <h4 class="font-serif text-lg text-ivory font-semibold truncate">${p.name}</h4>
+              <p class="text-[11px] text-gold-400 uppercase tracking-wider">${item.size} • $${unitPrice}</p>
+              <div class="flex items-center justify-between mt-2.5">
+                <div class="inline-flex items-center rounded-lg bg-obsidian border border-white/10">
+                  <button onclick="updateCartQty(${idx}, -1)" class="px-2.5 py-1 text-xs text-mist hover:text-ivory">−</button>
+                  <span class="px-2 text-xs font-semibold text-ivory">${item.qty}</span>
+                  <button onclick="updateCartQty(${idx}, 1)" class="px-2.5 py-1 text-xs text-mist hover:text-ivory">+</button>
+                </div>
+                <span class="text-sm font-semibold text-ivory">$${(unitPrice * item.qty).toFixed(2)}</span>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const { subtotal, discount, shipping, total } = calculateCartTotals();
+      document.getElementById('cartSubtotal').textContent = `$${subtotal.toFixed(2)}`;
+      document.getElementById('cartShipping').textContent = shipping === 0 ? 'Free' : `$${shipping.toFixed(2)}`;
+      document.getElementById('cartTotal').textContent = `$${total.toFixed(2)}`;
+
+      const discountRow = document.getElementById('discountRow');
+      if (state.promoApplied && discount > 0) {
+        discountRow.classList.remove('hidden');
+        document.getElementById('cartDiscount').textContent = `-$${discount.toFixed(2)}`;
+      } else {
+        discountRow.classList.add('hidden');
+      }
+    }
+
+    function renderWishlistDrawer() {
+      const container = document.getElementById('wishlistItemsContainer');
+      if (state.wishlist.length === 0) {
+        container.innerHTML = `
+          <div class="h-full flex flex-col items-center justify-center text-center py-12 space-y-3">
+            <p class="font-serif text-2xl text-ivory">No Saved Elixirs Yet</p>
+            <p class="text-xs text-mist max-w-xs">Tap the heart icon on any perfume flacon to save it to your scent wardrobe.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = state.wishlist.map(id => {
+        const p = perfumes.find(prod => prod.id === id);
+        if (!p) return '';
+        return `
+          <div class="flex items-center gap-4 p-3.5 rounded-2xl bg-velvet/70 border border-white/10">
+            <div class="w-16 h-20 bg-obsidian rounded-xl flex items-center justify-center shrink-0 p-1">
+              ${renderBottleSVG(p, "w-12 h-16")}
+            </div>
+            <div class="flex-1 min-w-0">
+              <h4 class="font-serif text-lg text-ivory font-semibold truncate">${p.name}</h4>
+              <p class="text-xs text-mist">${p.concentration}</p>
+              <div class="flex items-center gap-2 mt-2.5">
+                <button onclick="addToCart(${p.id}, '100ml')" class="gold-btn px-3 py-1.5 rounded-lg text-[11px] font-bold uppercase tracking-wider">
+                  Move to Bag — $${p.price100}
+                </button>
+                <button onclick="toggleWishlist(${p.id})" class="text-xs text-mist hover:text-rose-400 px-2 py-1">Remove</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // 9. Interactive Checkout Modal
+    function openCheckoutModal() {
+      const { total } = calculateCartTotals();
+      const content = document.getElementById('checkoutContent');
+      content.innerHTML = `
+        <div class="space-y-5">
+          <div>
+            <span class="text-xs tracking-[0.22em] uppercase text-gold-400">Private Concierge Checkout</span>
+            <h3 class="font-serif text-3xl text-ivory font-semibold mt-1">Complete Your Order</h3>
+          </div>
+
+          <form id="checkoutForm" onsubmit="submitOrder(event)" class="space-y-4">
+            <div>
+              <label class="block text-xs text-mist mb-1">Full Name</label>
+              <input type="text" required placeholder="e.g. Mehedi Hasan" class="w-full bg-velvet border border-white/15 focus:border-gold-500 rounded-xl px-4 py-2.5 text-sm text-ivory outline-none" />
+            </div>
+            <div class="grid sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs text-mist mb-1">Email for Receipt</label>
+                <input type="email" required placeholder="you@example.com" class="w-full bg-velvet border border-white/15 focus:border-gold-500 rounded-xl px-4 py-2.5 text-sm text-ivory outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs text-mist mb-1">Phone Number</label>
+                <input type="tel" required placeholder="+880 1XXX-XXXXXX" class="w-full bg-velvet border border-white/15 focus:border-gold-500 rounded-xl px-4 py-2.5 text-sm text-ivory outline-none" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs text-mist mb-1">Delivery Address</label>
+              <input type="text" required placeholder="House, Road, City & Postal Code" class="w-full bg-velvet border border-white/15 focus:border-gold-500 rounded-xl px-4 py-2.5 text-sm text-ivory outline-none" />
+            </div>
+
+            <div class="p-4 rounded-2xl bg-velvet/80 border border-gold-500/25 flex items-center justify-between">
+              <div>
+                <p class="text-xs text-mist">Total Payable (Includes 2ml Discovery Gift)</p>
+                <p class="font-serif text-2xl text-gold-400 font-bold">$${total.toFixed(2)}</p>
+              </div>
+              <span class="text-[11px] px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">Insured Express</span>
+            </div>
+
+            <button type="submit" class="w-full gold-btn py-3.5 rounded-full text-xs font-bold uppercase tracking-[0.16em]">
+              Confirm & Place Order
+            </button>
+          </form>
+        </div>
+      `;
+
+      closeAllOverlays();
+      document.getElementById('backdrop').classList.remove('hidden');
+      document.getElementById('checkoutModal').classList.remove('hidden');
+    }
+
+    function submitOrder(e) {
+      e.preventDefault();
+      const orderNum = 'MPA-' + Math.floor(100000 + Math.random() * 900000);
+      const { total } = calculateCartTotals();
+
+      state.cart = [];
+      state.promoApplied = false;
+      persistState();
+      updateBadges();
+      renderCartDrawer();
+
+      document.getElementById('checkoutContent').innerHTML = `
+        <div class="text-center py-6 space-y-5">
+          <div class="w-16 h-16 rounded-full bg-gold-500/20 border border-gold-400 text-gold-400 flex items-center justify-center mx-auto text-2xl">
+            ✓
+          </div>
+          <div>
+            <span class="text-xs tracking-[0.25em] uppercase text-gold-400">Order Confirmed</span>
+            <h3 class="font-serif text-3xl text-ivory font-semibold mt-1">Thank You for Your Patronage</h3>
+          </div>
+          <p class="text-sm text-mist max-w-sm mx-auto leading-relaxed">
+            Your bespoke flacons are being prepared and hand-sealed at the <strong class="text-ivory">Mehedi Perfume Arena</strong> atelier.
+          </p>
+          <div class="p-4 rounded-2xl bg-velvet border border-white/10 text-xs space-y-1.5 max-w-xs mx-auto">
+            <div class="flex justify-between">
+              <span class="text-mist">Order Reference:</span>
+              <span class="text-gold-400 font-semibold">${orderNum}</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-mist">Amount Settled:</span>
+              <span class="text-ivory font-semibold">$${total.toFixed(2)}</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-mist">Complimentary Gift:</span>
+              <span class="text-ivory">2ml Royal Oud Vial</span>
+            </div>
+          </div>
+          <button onclick="closeAllOverlays()" class="gold-btn px-8 py-3 rounded-full text-xs font-bold uppercase tracking-wider">
+            Continue Exploring
+          </button>
+        </div>
+      `;
+    }
+
+    // 10. Drawers, Overlays & Toast Helpers
+    function toggleDrawer(type) {
+      closeAllOverlays();
+      document.getElementById('backdrop').classList.remove('hidden');
+      if (type === 'cart') {
+        renderCartDrawer();
+        document.getElementById('cartDrawer').classList.remove('hidden');
+      } else if (type === 'wishlist') {
+        renderWishlistDrawer();
+        document.getElementById('wishlistDrawer').classList.remove('hidden');
+      }
+    }
+
+    function closeAllOverlays() {
+      document.getElementById('backdrop').classList.add('hidden');
+      document.getElementById('quickViewModal').classList.add('hidden');
+      document.getElementById('quizModal').classList.add('hidden');
+      document.getElementById('cartDrawer').classList.add('hidden');
+      document.getElementById('wishlistDrawer').classList.add('hidden');
+      document.getElementById('checkoutModal').classList.add('hidden');
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastMessage').textContent = msg;
+      toast.classList.remove('opacity-0', 'translate-y-4');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-4');
+      }, 3000);
+    }
+
+    // Mobile Menu & Search Toggles
+    document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+      document.getElementById('mobileMenu').classList.toggle('hidden');
+    });
+    function closeMobileMenu() {
+      document.getElementById('mobileMenu').classList.add('hidden');
+    }
+    document.getElementById('mobileSearchToggle').addEventListener('click', () => {
+      const bar = document.getElementById('mobileSearchBar');
+      bar.classList.toggle('hidden');
+      if (!bar.classList.contains('hidden')) {
+        document.getElementById('mobileSearchInput').focus();
+      }
+    });
+
+    // Newsletter Submit
+    document.getElementById('newsletterForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      e.target.reset();
+      showToast('Welcome to the Mehedi Private Circle. Check your inbox for 10% privilege.');
+    });
+
+    // Initial Render
+    renderProducts();
+    updateBadges();
+  </script>
+</body>
+</html>
